@@ -60,4 +60,11 @@ img { max-width: 240px; }
 .icons a:hover, .icons a:focus-visible { opacity: 1; }
 .icons svg { display: block; width: 22px; height: 22px; }
 
-.portrait { display: block; margin: 0 0 28px; border-radius: 50%; }
+/* About page: photo on the left, text on the right (stacked on phones) */
+.intro { display: flex; align-items: flex-start; gap: 36px; }
+.intro > div > :first-child { margin-top: 0; }
+.portrait { display: block; flex-shrink: 0; border-radius: 50%; }
+
+@media (max-width: 600px) {
+  .intro { flex-direction: column; gap: 28px; }
+}
