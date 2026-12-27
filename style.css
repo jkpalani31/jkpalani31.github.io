@@ -1,0 +1,63 @@
+html { background: #05060a; }
+
+/* Starry sky: stays still while the page scrolls */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/stars.svg") center / cover;
+}
+
+body {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 96px 24px;
+  color: white;
+  font: 19px/1.7 Georgia, Cambria, serif;
+}
+
+h1 { margin: 0 0 20px; font-size: 36px; font-weight: normal; line-height: 1.2; }
+a { color: white; text-decoration-color: #8a93a8; text-underline-offset: 4px; }
+a:hover { text-decoration-color: white; }
+ul { padding-left: 22px; }
+li { margin-bottom: 8px; }
+img { max-width: 240px; }
+
+@media (max-width: 600px) {
+  body { padding: 48px 22px; font-size: 17px; }
+}
+
+/* Sky motion (created by stars.js) */
+.sky { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+
+.twinkle {
+  position: absolute;
+  border-radius: 50%;
+  background: white;
+  opacity: 0.1;
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle { 50% { opacity: 0.75; } }
+
+.shooting {
+  position: absolute;
+  width: 90px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, white);
+  transform-origin: left;
+  opacity: 0;
+  animation: shoot 1.4s ease-out;
+}
+@keyframes shoot {
+  30% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateX(220px); }
+}
+
+/* Contact icons on the home page */
+.icons { display: flex; gap: 22px; margin-top: 32px; }
+.icons a { opacity: 0.75; }
+.icons a:hover, .icons a:focus-visible { opacity: 1; }
+.icons svg { display: block; width: 22px; height: 22px; }
+
+.portrait { display: block; margin: 0 0 28px; border-radius: 50%; }
