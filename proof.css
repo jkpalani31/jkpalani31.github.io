@@ -1,0 +1,61 @@
+/* The interactive proof page */
+h2 { margin: 48px 0 12px; font-size: 25px; font-weight: normal; }
+.equation { margin: 28px 0; font-size: 32px; line-height: 1.3; text-align: center; }
+ol { padding-left: 26px; }
+
+.puzzle { margin: 36px 0 56px; }
+.step { min-height: 3.4em; margin: 0; text-align: center; color: #cfd6f5; }
+
+.stage {
+  display: block;
+  /* Wider than the text column when there is room */
+  width: min(940px, 100vw - 60px);
+  margin-left: 50%;
+  transform: translateX(-50%);
+  overflow: visible;
+  background: radial-gradient(ellipse 50% 50% at 50% 45%, rgba(92, 70, 190, 0.34), rgba(34, 92, 130, 0.13) 60%, transparent);
+}
+.stage text { font-family: Georgia, Cambria, serif; fill: white; text-anchor: middle; pointer-events: none; user-select: none; -webkit-user-select: none; }
+
+.piece { transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.3, 1); outline: none; }
+.piece .body { stroke: #d6dcff; stroke-width: 0.16; stroke-linejoin: round; filter: drop-shadow(0 0 0.7px rgba(140, 130, 255, 0.55)); }
+.piece .stars { pointer-events: none; }
+.piece.movable { cursor: grab; touch-action: none; }
+.piece.movable .body { animation: breathe 2.6s ease-in-out infinite; }
+.piece.dragging { cursor: grabbing; transition: none; }
+.piece:focus-visible .body { stroke: #8ff0e6; stroke-width: 0.4; }
+.piece.copy { transition: none; }
+.instant .piece { transition: none; }
+@keyframes breathe { 50% { stroke: #7fe3dc; stroke-width: 0.3; } }
+
+.slot { fill: rgba(150, 160, 255, 0.05); stroke: #7d88c9; stroke-width: 0.12; stroke-dasharray: 0.5 0.5; }
+.reveal { transition: opacity 0.8s 0.5s; }
+.reveal[data-off] { opacity: 0; transition: none; }
+.divider { stroke: #9ff3ea; stroke-width: 0.2; stroke-dasharray: 0.6 0.5; }
+
+.controls button[hidden] { display: none; }
+.controls { display: flex; justify-content: center; gap: 12px; margin-top: 16px; }
+.controls button {
+  padding: 9px 20px;
+  border: 1px solid #59639e;
+  border-radius: 999px;
+  background: rgba(60, 52, 130, 0.35);
+  color: white;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+.controls button:hover, .controls button:focus-visible { border-color: #8ff0e6; outline: none; }
+.controls .reset { background: none; }
+.shape { display: block; margin-top: 24px; text-align: center; font-size: 16px; color: #cfd6f5; }
+.shape[hidden] { display: none; }
+.shape input { display: block; width: min(320px, 100%); margin: 8px auto 0; accent-color: #58c9c4; }
+
+@media (max-width: 600px) {
+  .stage { width: 100%; max-height: 76svh; margin-left: 0; transform: none; }  /* fits on one screen, so pieces can be dragged top to bottom */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece, .reveal { transition: none; }
+  .piece.movable .body { animation: none; stroke: #7fe3dc; }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The proof behind my logo - Jeevan Palaniyandy</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="proof.css">
+  <script src="stars.js" defer></script>
+  <script src="proof.js" defer></script>
+</head>
+<body>
+  <p><a href="index.html">&larr; Home</a></p>
+  <h1>The proof behind my logo</h1>
+
+  <p>I was the kid who loved both history and math, and I still am. The symbol next to my name brings the two together: it's a proof of the Pythagorean theorem linked to Bhāskara II, a mathematician and astronomer in 12th-century India.</p>
+  <p>Here&rsquo;s his shape. Move its five pieces and see the proof for yourself.</p>
+
+  <section class="puzzle" aria-label="Interactive proof">
+    <p class="step" aria-live="polite">This puzzle needs JavaScript to run. The full proof is written out below.</p>
+    <svg class="stage" viewBox="-27.5 -13.5 55 31.5" role="group" aria-label="Four right triangles and a small square"></svg>
+    <div class="controls">
+      <button type="button" class="next">Show me</button>
+      <button type="button" class="reset">Start over</button>
+    </div>
+    <label class="shape" hidden>Change the triangle
+      <input type="range" min="17" max="45" step="0.1" value="28.07">
+    </label>
+  </section>
+
+  <h2>Why it works</h2>
+  <ol>
+    <li>Take four copies of a right triangle with short leg <i>a</i>, long leg <i>b</i>, and hypotenuse <i>c</i>.</li>
+    <li>Arrange them in a pinwheel so the hypotenuses form the outside edge. That makes a tilted square with an area of <i>c</i>².</li>
+    <li>The hole in the middle is a small square. Each side is <i>b</i> &minus; <i>a</i>, because a short leg covers part of a long one.</li>
+    <li>Move the same five pieces into the second shape. The dashed line splits it into a <i>b</i> &times; <i>b</i> square and an <i>a</i> &times; <i>a</i> square.</li>
+  </ol>
+  <p>No area was added or lost, so:</p>
+  <p class="equation"><i>a</i>² + <i>b</i>² = <i>c</i>²</p>
+
+  <h2>The algebra version</h2>
+  <ul>
+    <li>Four triangles: 4 &times; &frac12;<i>ab</i> = 2<i>ab</i></li>
+    <li>Middle square: (<i>b</i> &minus; <i>a</i>)² = <i>b</i>² &minus; 2<i>ab</i> + <i>a</i>²</li>
+  </ul>
+  <p>Add them and the 2<i>ab</i> cancels, leaving <i>a</i>² + <i>b</i>² = <i>c</i>².</p>
+  <p>Try it with 3, 4, and 5: the triangles total 24 and the middle square is 1, so the whole thing is 25, or 5².</p>
+
+  <h2>The story behind it</h2>
+  <p>Legend says Bhāskara showed the diagram to a room of mathematicians, said only &ldquo;Behold!&rdquo; and walked out. That's probably folklore, but the idea does appear in his 12th-century algebra book, the <i>Bījagaṇita</i>.</p>
+  <p>It's also older than he was. China's <i>Zhoubi Suanjing</i> has a related diagram, the <i>xuan tu</i>, built on the 3-4-5 triangle. That's part of why I love it: the same beautiful idea, found in different places, centuries apart.</p>
+
+  <h2>Your turn</h2>
+  <p>What happens to the middle square when <i>a</i> = <i>b</i>, and does the proof still hold? Finish the puzzle, then drag the slider all the way to the right.</p>
+</body>
+</html>

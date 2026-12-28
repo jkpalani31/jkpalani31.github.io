@@ -68,3 +68,9 @@ img { max-width: 240px; }
 @media (max-width: 600px) {
   .intro { flex-direction: column; gap: 28px; }
 }
+
+/* Logo beside the name on the home page */
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand a { flex-shrink: 0; }
+.brand img { display: block; transition: transform 0.6s, filter 0.6s; }
+.brand a:hover img, .brand a:focus-visible img { transform: rotate(90deg); filter: drop-shadow(0 0 6px #7fe3dc); }
