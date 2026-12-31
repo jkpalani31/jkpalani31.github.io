@@ -6,7 +6,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: url("assets/stars.svg") center / cover;
+  background: url("assets/stars.svg?v=3") center / cover;
 }
 
 body {
@@ -74,3 +74,17 @@ img { max-width: 240px; }
 .brand a { flex-shrink: 0; }
 .brand img { display: block; transition: transform 0.6s, filter 0.6s; }
 .brand a:hover img, .brand a:focus-visible img { transform: rotate(90deg); filter: drop-shadow(0 0 6px #7fe3dc); }
+
+/* Easter egg: tap the name 10 times to see the constellations (stars.js) */
+.brand { touch-action: manipulation; }
+body > * { transition: opacity 1s, visibility 1s; }
+.stargazing body > :not(.sky, .chart) { opacity: 0; visibility: hidden; }
+.chart {
+  position: fixed;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  background: url("assets/constellations.svg") center / cover;
+  transition: opacity 1.8s, visibility 1.8s;
+}
+.stargazing .chart { opacity: 1; visibility: visible; cursor: pointer; }
